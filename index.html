@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<script>    
+    //Algorithm Sum_Distinct_Elements
+
+//Variables:
+    set1[ ] : array of integers
+    set2[ ] : array of integers
+    i, j : integers
+    found : boolean
+    sum ← 0
+
+Begin
+    // Add elements from set1 not in set2
+    For i ← 0 to length(set1) - 1 do
+        found ← false
+        For j ← 0 to length(set2) - 1 do
+            If set1[i] = set2[j] then
+                found ← true
+            EndIf
+        EndFor
+        If found = false then
+            sum ← sum + set1[i]
+        EndIf
+    EndFor
+
+    // Add elements from set2 not in set1
+    For i ← 0 to length(set2) - 1 do
+        found ← false
+        For j ← 0 to length(set1) - 1 do
+            If set2[i] = set1[j] then
+                found ← true
+            EndIf
+        EndFor
+        If found = false then
+            sum ← sum + set2[i]
+        EndIf
+    EndFor
+
+    Write sum
+End
+</script>
+</body>
+</html>
